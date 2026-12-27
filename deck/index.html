@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Code to the World — How Software Really Works</title>
+    <link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ================= SECTION 1: WHY SHOULD A CA FIRM CARE? (10 min | Slides 1-4) ================= -->
+
+            <!-- SLIDE 1 -->
+            <section class="slide active" data-section="1. Why Care?" data-stage="Write" data-title="From Code to the World" data-target="0:00"
+                data-say="Good morning everyone! Every day in our firm we click Calculate, Export, and File. Today we will open the hood and see how software actually works—from typing one line of Python to publishing a live web tool."
+                data-analogy="Think of software like setting up a new branch office: you write the SOP, file it, and open the front counter.">
+                <div class="slide-topbar"><div class="section-badge">CA Firm Tech Workshop</div><div class="journey-bar"></div></div>
+                <div class="slide-inner" style="max-width:960px;">
+                    <h1 class="hero-title">From Code to the <span class="accent">World</span></h1>
+                    <p class="lead">How software really works — explained for CA professionals using Excel, Tally, and audits.</p>
+                    <div class="analogy-pill">Running Story: Simple Invoice GST Calculator</div>
+                </div>
+                <div class="hero-photo-wrap" style="background:linear-gradient(145deg,#1d1915,#12100e); display:flex; align-items:center; justify-content:center; padding:32px;">
+                    <svg viewBox="0 0 640 520" style="width:100%; height:100%;">
+                        <!-- Animated Connection Arcs -->
+                        <path class="svg-flow-dash" d="M120 360 Q 320 110 520 200" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="12 12"/>
+                        <path class="svg-flow-dash" d="M120 360 Q 320 460 520 360" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="12 12"/>
+                        <!-- Code File Character -->
+                        <g class="svg-float">
+                            <rect x="60" y="290" width="130" height="160" rx="18" fill="#1c2530" stroke="#38bdf8" stroke-width="4"/>
+                            <line x1="88" y1="335" x2="162" y2="335" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="88" y1="365" x2="150" y2="365" stroke="#fbf7f0" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+                            <line x1="88" y1="395" x2="140" y2="395" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
+                            <text x="125" y="435" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="18" font-weight="bold">calc.py</text>
+                        </g>
+                        <!-- GitHub Warehouse -->
+                        <g class="svg-float">
+                            <rect x="255" y="85" width="150" height="115" rx="18" fill="#251f18" stroke="#f59e0b" stroke-width="4"/>
+                            <polygon points="245,95 330,40 415,95" fill="#2a241e" stroke="#f59e0b" stroke-width="4"/>
+                            <text x="330" y="150" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-size="20" font-weight="bold">GitHub</text>
+                            <text x="330" y="176" text-anchor="middle" fill="#c8bfb2" font-family="monospace" font-size="14">Warehouse</text>
+                        </g>
+                        <!-- Live Browser / Vercel -->
+                        <g class="svg-float">
+                            <rect x="440" y="170" width="160" height="125" rx="18" fill="#14211b" stroke="#34d399" stroke-width="4"/>
+                            <circle cx="468" cy="195" r="6" fill="#fb7185"/>
+                            <circle cx="488" cy="195" r="6" fill="#f59e0b"/>
+                            <circle cx="508" cy="195" r="6" fill="#34d399"/>
+                            <text x="520" y="242" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="18" font-weight="bold">Live URL</text>
+                            <text x="520" y="268" text-anchor="middle" fill="#fbf7f0" font-family="monospace" font-size="15">₹ 11,800</text>
+                        </g>
+                        <!-- Database Filing Room -->
+                        <g class="svg-float">
+                            <rect x="450" y="330" width="140" height="120" rx="18" fill="#1b1724" stroke="#a78bfa" stroke-width="4"/>
+                            <ellipse cx="520" cy="365" rx="44" ry="14" fill="none" stroke="#a78bfa" stroke-width="3"/>
+                            <path d="M476 365 v45 c0 8 20 14 44 14 s44 -6 44 -14 v-45" fill="none" stroke="#a78bfa" stroke-width="3"/>
+                            <text x="520" y="405" text-anchor="middle" fill="#fbf7f0" font-family="monospace" font-size="15">Database</text>
+                        </g>
+                    </svg>
+                    <div class="hero-photo-caption">Animated Architecture: From calc.py to a Live Web App</div>
+                </div>
+            </section>
+
+            <!-- SLIDE 1B: PRESENTER & TODAY'S PROMISE -->
+            <section class="slide" data-section="1. Why Care?" data-stage="Write" data-title="Welcome & Today's Promise" data-target="0:01"
+                data-say="I'm your Tech Lead here at the firm. You don't need any coding background today—if you understand Excel, Tally, and audit checklists, you already understand 80% of how software works."
+                data-analogy="Our goal is not to turn you into full-time coders, just like you don't need to be a mechanic to drive safely and spot warning lights.">
+                <div class="slide-topbar"><div class="section-badge">Welcome · Introduction</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Welcome! <span class="accent">No Coding Background Needed</span></h2>
+                <div class="grid-2" style="margin-top:28px; height:600px;">
+                    <div class="card card-warm" style="justify-content:space-between;">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:20px; margin-bottom:24px;">
+                                <div style="width:88px; height:88px; border-radius:50%; background:var(--accent-amber); color:#141210; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:36px; font-weight:700;">TL</div>
+                                <div>
+                                    <h3 style="margin-bottom:4px;">Tech Lead · CA Firm</h3>
+                                    <p style="font-size:24px; color:var(--accent-amber);">Hands-On Walkthrough</p>
+                                </div>
+                            </div>
+                            <p>By the end of this session, you will see how a simple <strong>Invoice GST Calculator</strong> goes from a text file on a laptop to a live, secure website.</p>
+                        </div>
+                        <div class="analogy-pill" style="margin-top:0;">Zero Jargon · 100% CA &amp; Excel Analogies</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:18px;">
+                        <div class="card" style="flex:1;"><h3>1. Write &amp; Run</h3><p>What code is, Python mapped to Excel, Front End vs Back End &amp; APIs.</p></div>
+                        <div class="card" style="flex:1;"><h3>2. Connect &amp; Store</h3><p>Servers, DNS, HTTPS, Frameworks, and Git &amp; GitHub.</p></div>
+                        <div class="card" style="flex:1;"><h3>3. Ship &amp; Protect</h3><p>Live Vercel deployment, CA firm data safety, and final quiz.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2 -->
+            <section class="slide" data-section="1. Why Care?" data-stage="Visit" data-title="Software Runs Your Desk" data-target="0:02"
+                data-say="You already rely on software every hour: Tally for ledgers, Excel for reconciliations, and the GST portal for filings. Understanding how they work removes the black box."
+                data-analogy="Knowing how software works is like knowing how double-entry bookkeeping works even if Tally does the math.">
+                <div class="slide-topbar"><div class="section-badge">Section 1 · Why Should a CA Firm Care?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Software Already Runs <span class="accent">Your Desk</span></h2>
+                <div class="grid-2" style="margin-top:24px; height:640px;">
+                    <div class="photo-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px;">
+                        <svg viewBox="0 0 560 440" style="width:100%; height:100%;">
+                            <path class="svg-flow-dash" d="M150 220 L410 120" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+                            <path class="svg-flow-dash" d="M150 220 L410 320" stroke="#38bdf8" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+                            <g class="svg-float">
+                                <rect x="40" y="150" width="160" height="140" rx="20" fill="#251f18" stroke="#f59e0b" stroke-width="4"/>
+                                <text x="120" y="212" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-size="24" font-weight="bold">CA Desk</text>
+                                <text x="120" y="244" text-anchor="middle" fill="#c8bfb2" font-family="monospace" font-size="16">Invoices &amp; Audits</text>
+                            </g>
+                            <g class="svg-float">
+                                <rect x="340" y="55" width="180" height="120" rx="18" fill="#14211b" stroke="#34d399" stroke-width="4"/>
+                                <text x="430" y="110" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="22" font-weight="bold">Excel / Tally</text>
+                                <text x="430" y="140" text-anchor="middle" fill="#c8bfb2" font-family="monospace" font-size="15">Formulas &amp; Ledgers</text>
+                            </g>
+                            <g class="svg-float">
+                                <rect x="340" y="265" width="180" height="120" rx="18" fill="#151921" stroke="#38bdf8" stroke-width="4"/>
+                                <text x="430" y="320" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="22" font-weight="bold">GST Portal</text>
+                                <text x="430" y="350" text-anchor="middle" fill="#c8bfb2" font-family="monospace" font-size="15">Browser + HTTPS</text>
+                            </g>
+                        </svg>
+                        <div class="photo-label">Every spreadsheet, tally voucher, and portal runs on code</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="card" style="flex:1;"><h3>Tally &amp; ERP</h3><p>Stores ledgers and vouchers in a structured database.</p></div>
+                        <div class="card" style="flex:1;"><h3>Excel Macros</h3><p>Runs step-by-step formulas on your laptop.</p></div>
+                        <div class="card" style="flex:1;"><h3>GST &amp; Bank Portals</h3><p>Your browser talking to a remote server over HTTPS.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3 -->
+            <section class="slide" data-section="1. Why Care?" data-stage="Write" data-title="Meet Our Cast & Journey" data-target="0:05"
+                data-say="All day we will follow eight simple characters along six stages: Write, Run, Save, Store, Deploy, and Visit."
+                data-analogy="Just like an audit file moves from draft working papers to partner review to final archive.">
+                <div class="slide-topbar"><div class="section-badge">Section 1 · Why Should a CA Firm Care?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Our 8 Characters, <span class="accent">One Journey</span></h2>
+                <div class="grid-4" style="margin-top:24px;">
+                    <div class="card"><h3>📄 Code File</h3><p>Paper instructions</p></div>
+                    <div class="card"><h3>🔖 Git</h3><p>Stamp &amp; ledger</p></div>
+                    <div class="card"><h3>🏭 GitHub</h3><p>Online warehouse</p></div>
+                    <div class="card"><h3>🏪 Vercel</h3><p>Shop-front builder</p></div>
+                    <div class="card"><h3>🍳 Server</h3><p>Back-end kitchen</p></div>
+                    <div class="card"><h3>🪑 Browser</h3><p>Customer's table</p></div>
+                    <div class="card"><h3>🗄️ Database</h3><p>Filing room</p></div>
+                    <div class="card"><h3>🧑‍🍳 API</h3><p>The waiter</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4 -->
+            <section class="slide" data-section="1. Why Care?" data-stage="Write" data-title="Our Project: GST Calculator" data-target="0:08"
+                data-say="Instead of abstract theory, we will build one tiny tool together: an Invoice GST Calculator where the user types an amount and a tax rate."
+                data-analogy="Start with a single clean invoice worksheet before building a full ERP.">
+                <div class="slide-topbar"><div class="section-badge">Section 1 · Why Should a CA Firm Care?</div><div class="journey-bar"></div></div>
+                <div class="slide-inner">
+                    <h2 class="slide-title">Our Running Project: <span class="accent">Invoice GST Calculator</span></h2>
+                    <div class="grid-2" style="margin-top:24px;">
+                        <div class="card card-warm">
+                            <h3>What It Does</h3>
+                            <p>User enters <strong>Amount</strong> + <strong>Tax Rate</strong>.<br>Software returns <strong>GST</strong> + <strong>Total</strong>.</p>
+                            <div class="loop-scene" style="margin-top:22px;">
+                                <span style="font-family:var(--font-mono); color:var(--accent-sky);">₹10,000 + 18%</span>
+                                <span class="accent">→</span>
+                                <span style="font-family:var(--font-mono); color:var(--accent-sage); font-weight:700;">₹11,800</span>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>Where We Take It</h3>
+                            <p>Python script → Web page → API &amp; Server → GitHub → Live Vercel URL.</p>
+                            <div style="margin-top:22px;"><a href="../demo/web/index.html" target="_blank" class="btn btn-primary" style="text-decoration:none; display:inline-block;">Preview Final Web App ↗</a></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 2: WHAT IS CODE? (25 min | Slides 5-11) ================= -->
+
+            <!-- SLIDE 5 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Write" data-title="Code Is an Audit Checklist" data-target="0:10"
+                data-say="Code is simply a plain-text checklist of exact steps. Computers never guess; they follow every instruction literally."
+                data-analogy="An audit checklist for a junior article: exact steps, in exact order, with zero ambiguity.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <div class="slide-inner">
+                    <h2 class="slide-title">Code Is an <span class="accent">Audit Checklist</span></h2>
+                    <div class="grid-2" style="margin-top:20px;">
+                        <div class="card">
+                            <h3>Audit Checklist</h3>
+                            <p>1. Read invoice subtotal.<br>2. Multiply by chosen tax rate.<br>3. Add tax to subtotal.</p>
+                        </div>
+                        <div class="code-block">amount = 10000
+rate = 18
+tax = amount * (rate / 100)
+total = amount + tax</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Write" data-title="Files & Folders" data-target="0:14"
+                data-say="Where does code live? Just in ordinary files and folders on your computer — the same way you organize client folders."
+                data-analogy="Just like .xlsx means Excel and .pdf means PDF, .py means Python and .html means a web page.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Files &amp; Folders: <span class="accent">Digital Cabinets</span></h2>
+                <div class="grid-3" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3><span class="sky">calc.py</span></h3><p>A Python code file containing our tax math.</p></div>
+                    <div class="card"><h3><span class="accent">index.html</span></h3><p>A web page file shown by the browser.</p></div>
+                    <div class="card"><h3><span class="sage">gst-app/</span></h3><p>A project folder holding everything together.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Run" data-title="RAM vs Disk" data-target="0:18"
+                data-say="Disk is permanent storage even when power is off. RAM is fast, temporary working space while a program is running."
+                data-analogy="Disk is your office filing room; RAM is your physical desk while you work on one client file.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">RAM vs Disk: <span class="accent">Desk vs Filing Room</span></h2>
+                <div class="grid-2" style="margin-top:24px; height:440px;">
+                    <div class="photo-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+                        <svg viewBox="0 0 560 360" style="width:100%; height:100%;">
+                            <rect x="40" y="60" width="190" height="220" rx="18" fill="#171411" stroke="#f59e0b" stroke-width="4"/>
+                            <line x1="65" y1="120" x2="205" y2="120" stroke="#4a4036" stroke-width="4"/>
+                            <line x1="65" y1="180" x2="205" y2="180" stroke="#4a4036" stroke-width="4"/>
+                            <rect class="svg-float" x="75" y="78" width="120" height="30" rx="6" fill="#2a241e" stroke="#f59e0b" stroke-width="2"/>
+                            <rect class="svg-float" x="75" y="138" width="120" height="30" rx="6" fill="#2a241e" stroke="#34d399" stroke-width="2"/>
+                            <text x="135" y="255" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="18" font-weight="bold">DISK CABINET</text>
+                            <path class="svg-flow-dash" d="M245 170 L325 170" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 8" fill="none"/>
+                            <rect x="340" y="90" width="180" height="160" rx="18" fill="#151921" stroke="#38bdf8" stroke-width="4"/>
+                            <text x="430" y="165" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="22" font-weight="bold">ACTIVE DESK</text>
+                            <text x="430" y="198" text-anchor="middle" fill="#c8bfb2" font-family="sans-serif" font-size="16">Open right now</text>
+                            <g class="svg-disk-to-ram">
+                                <rect x="85" y="138" width="90" height="28" rx="6" fill="#f59e0b" stroke="#fbf7f0" stroke-width="2"/>
+                                <text x="130" y="157" text-anchor="middle" fill="#141210" font-family="monospace" font-size="13" font-weight="bold">calc.py</text>
+                            </g>
+                        </svg>
+                        <div class="photo-label">🗄️ Disk (SSD): Permanent filing room — safe when power is off</div>
+                    </div>
+                    <div class="card card-warm">
+                        <h3>📋 RAM (Active Desk)</h3>
+                        <p>Fast, temporary workspace.<br>Holds open programs right now; clears on restart.</p>
+                        <div class="loop-scene">
+                            <span style="font-family:var(--font-mono); font-size:20px; color:var(--accent-sky);">RAM</span>
+                            <div style="flex:1; height:4px; background:var(--border-subtle); position:relative;"><div class="loop-dot loop-packet" style="position:absolute; top:-6px; left:0;"></div></div>
+                            <span style="font-family:var(--font-mono); font-size:20px; color:var(--accent-amber);">DISK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 8 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Run" data-title="Interpreter vs Compiler" data-target="0:22"
+                data-say="Processors only understand 1s and 0s. An interpreter translates line by line live; a compiler translates the whole file beforehand."
+                data-analogy="Interpreter = live courtroom translator. Compiler = translating a full contract into Hindi before the meeting.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">How Code Runs: <span class="accent">Translators</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:500px;">
+                    <div class="card">
+                        <h3>⚡ Interpreter (Python, JS)</h3>
+                        <p>Reads and runs one line at a time.<br>Great for quick testing.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📦 Compiler (Java, C++)</h3>
+                        <p>Translates the entire file into machine code first.<br>Fastest at scale.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 9: SIGNATURE ANIMATION 1 — CODE'S LIFE -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Run" data-anim="codesLife" data-title="Signature Animation 1: Code's Life" data-target="0:26"
+                data-say="Let's watch the full life of one line of code: typed in the editor, saved to Disk, loaded into RAM, translated by the Interpreter, and printed on screen."
+                data-analogy="From typing a voucher, saving it to the ledger, opening it on your desk, and printing the invoice.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">The Life of <span class="accent">One Line of Code</span></h2>
+                <div class="anim-stage">
+                    <div style="position:absolute; left:40px; top:48px; width:300px; height:170px; background:#151311; border:2px solid var(--border-subtle); border-radius:18px; padding:18px;">
+                        <div style="font-family:var(--font-mono); font-size:18px; color:var(--text-muted);">1. EDITOR</div>
+                        <div id="cl-typed" style="font-family:var(--font-mono); font-size:22px; color:var(--accent-amber); margin-top:16px;">tax = amt * 0.18</div>
+                    </div>
+                    <div id="cl-file" style="position:absolute; left:70px; top:250px; width:210px; padding:16px; background:#1c2530; border:3px solid var(--accent-sky); border-radius:16px; z-index:10; text-align:center;">
+                        <div style="font-family:var(--font-mono); font-size:22px; font-weight:700; color:var(--accent-sky);">📄 calc.py</div>
+                    </div>
+                    <div id="cl-disk" style="position:absolute; left:400px; top:340px; width:260px; height:150px; background:#171411; border:2px solid var(--border-subtle); border-radius:18px; padding:20px;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700;">2. DISK</div>
+                        <div style="font-size:20px; color:var(--text-secondary);">Saved permanently</div>
+                    </div>
+                    <div id="cl-ram" style="position:absolute; left:740px; top:120px; width:260px; height:150px; background:#171411; border:2px solid var(--border-subtle); border-radius:18px; padding:20px;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700;">3. RAM</div>
+                        <div style="font-size:20px; color:var(--text-secondary);">Active desk memory</div>
+                    </div>
+                    <div id="cl-interp" style="position:absolute; left:1080px; top:240px; width:270px; height:150px; background:#171411; border:2px solid var(--border-subtle); border-radius:18px; padding:20px;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700;">4. INTERPRETER</div>
+                        <div style="font-size:20px; color:var(--text-secondary);">CPU runs 1s &amp; 0s</div>
+                    </div>
+                    <div id="cl-output" style="position:absolute; right:40px; top:60px; width:290px; padding:22px; background:var(--accent-sage-soft); border:3px solid var(--accent-sage); border-radius:18px;">
+                        <div style="font-family:var(--font-mono); font-size:18px; color:var(--accent-sage);">OUTPUT</div>
+                        <div style="font-family:var(--font-display); font-size:32px; font-weight:700; margin-top:8px;">GST: ₹ 1,800</div>
+                    </div>
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Run" data-title="Terminal vs Code Editor" data-target="0:31"
+                data-say="Developers use two main windows: an editor (like VS Code) to write files, and a terminal to run commands."
+                data-analogy="The editor is Word where you draft the report; the terminal is the direct intercom to tell the computer 'run this now'.">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · What Is Code?</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Code Editor vs <span class="accent">Terminal</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:500px;">
+                    <div class="card">
+                        <h3>📝 Code Editor (VS Code)</h3>
+                        <p>Where you write and save `.py` and `.html` files with colour highlights.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⌨️ Terminal (Command Prompt)</h3>
+                        <p>Text window to run commands like <code class="accent">python calc.py</code>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 11: QUIZ 1 -->
+            <section class="slide" data-section="2. What Is Code?" data-stage="Run" data-title="Section 2 Quick Check" data-target="0:33"
+                data-say="Let's do a quick two-question check before we start writing Python."
+                data-analogy="Quick knowledge check — no marks deducted!">
+                <div class="slide-topbar"><div class="section-badge">Section 2 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">How Code Lives &amp; Runs</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. Which memory keeps your files safe after you shut down the laptop?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="RAM clears when power turns off!">RAM</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! Disk is your permanent filing room.">Disk (SSD)</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="The terminal only runs commands.">Terminal</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. What does Python's interpreter do?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! It translates and runs code line by line.">Translates code line-by-line for the CPU</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="That's GitHub's job.">Uploads files to the internet</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 3: LANGUAGES & PYTHON (25 min | Slides 12-19) ================= -->
+
+            <!-- SLIDE 12: LIVE DEMO CHECKLIST #1 -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="Live Demo Checklist: Python" data-target="0:35"
+                data-say="Before we dive into languages, here is my live demo checklist for running our Python GST calculator on screen."
+                data-analogy="Pre-flight checklist before an audit presentation.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Live Demo Checklist</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Live Demo Checklist: <span class="accent">Python Calculator</span></h2>
+                <div class="grid-2" style="margin-top:20px; height:640px;">
+                    <div style="display:flex; flex-direction:column; gap:18px; justify-content:center;">
+                        <div class="checklist-row"><div class="check-num">1</div><div>Open terminal inside <code class="accent">demo/</code></div></div>
+                        <div class="checklist-row"><div class="check-num">2</div><div>Open <code class="accent">gst_calculator.py</code></div></div>
+                        <div class="checklist-row"><div class="check-num">3</div><div>Run <code class="sage">python gst_calculator.py</code></div></div>
+                        <div class="checklist-row"><div class="check-num">4</div><div>Preview <a href="../demo/web/index.html" target="_blank" class="sky" style="text-decoration:underline;">demo/web/index.html ↗</a></div></div>
+                    </div>
+                    <div class="demo-video-wrap">
+                        <video src="assets/videos/demo-python.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13 -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="One Job Per Language" data-target="0:38"
+                data-say="Why are there so many programming languages? Because each one has a specialist job, just like tax, audit, and company law specialists."
+                data-analogy="HTML is the skeleton, CSS is the interior design, JavaScript is the electricity, and Python/Java/SQL do the heavy accounting.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Languages &amp; Python</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">One Job Per <span class="accent">Language</span></h2>
+                <div class="grid-3" style="margin-top:24px;">
+                    <div class="card"><h3>HTML</h3><p>Page structure &amp; headings (the skeleton).</p></div>
+                    <div class="card"><h3>CSS</h3><p>Colours, fonts &amp; layout (the interior).</p></div>
+                    <div class="card"><h3>JavaScript</h3><p>Clicks &amp; live browser interactivity.</p></div>
+                    <div class="card card-warm"><h3>Python</h3><p>Automation, data, Excel &amp; AI.</p></div>
+                    <div class="card"><h3>C / C++</h3><p>Operating systems, speed &amp; engines.</p></div>
+                    <div class="card"><h3>Java &amp; SQL</h3><p>Enterprise back ends &amp; databases.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13B: LANGUAGE SIMILARITIES -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="What All Languages Share" data-target="0:39"
+                data-say="Before comparing differences, notice their biggest similarity: almost every coding language—Python, Java, JavaScript, C, and C++—uses the exact same four building blocks: variables, if-checks, loops, and functions."
+                data-analogy="Different countries use Rupees, Dollars, or Euros, but double-entry bookkeeping (Debit = Credit) is identical everywhere.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Language Similarities</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">What All Languages <span class="accent">Have in Common</span></h2>
+                <div class="grid-2" style="margin-top:24px; height:580px;">
+                    <div class="card card-warm">
+                        <h3>4 Universal Building Blocks</h3>
+                        <p style="margin-top:10px;">1. <strong>Variables</strong> (store values)<br>2. <strong>If / Else</strong> (make decisions)<br>3. <strong>Loops</strong> (repeat tasks)<br>4. <strong>Functions</strong> (reusable formulas)</p>
+                        <div class="analogy-pill">Same logic, different grammar!</div>
+                    </div>
+                    <div class="card" style="justify-content:center; gap:14px;">
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-amber);">Python:  tax = amt * 0.18</div>
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-sky);">JS:      let tax = amt * 0.18;</div>
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-sage);">Java:    double tax = amt * 0.18;</div>
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-rose);">C / C++: double tax = amt * 0.18;</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13C: WEB & DATA LANGUAGES (HTML, CSS, JS, PYTHON) -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="Web & Data Languages Compared" data-target="0:40"
+                data-say="Let's compare HTML, CSS, JavaScript, and Python side by side: what each is used for, its main advantage, and its main limitation."
+                data-analogy="Like comparing Word, PowerPoint, and Excel—each shines at a different office job.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Languages Compared</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Web &amp; Data: <span class="accent">Use · Pros · Cons</span></h2>
+                <div class="grid-2" style="margin-top:20px; gap:22px;">
+                    <div class="card" style="padding:24px;"><h3>HTML &amp; CSS</h3><p style="font-size:23px;"><strong>Use:</strong> Structure &amp; visual styling.<br><span class="sage"><strong>+ Pro:</strong></span> Every browser reads it natively.<br><span class="rose"><strong>− Con:</strong></span> Cannot do math or business logic.</p></div>
+                    <div class="card" style="padding:24px;"><h3>JavaScript</h3><p style="font-size:23px;"><strong>Use:</strong> Interactive web pages &amp; Node servers.<br><span class="sage"><strong>+ Pro:</strong></span> Runs in every browser instantly.<br><span class="rose"><strong>− Con:</strong></span> Quirky syntax; weaker for heavy data.</p></div>
+                    <div class="card card-warm" style="padding:24px; grid-column:span 2;"><h3>Python</h3><p style="font-size:24px;"><strong>Use:</strong> Automation, Excel/GST data, APIs &amp; AI. &nbsp;|&nbsp; <span class="sage"><strong>+ Pro:</strong></span> Reads like plain English; huge libraries. &nbsp;|&nbsp; <span class="rose"><strong>− Con:</strong></span> Slower than C/Java for ultra-heavy systems; doesn't run directly in browsers.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13D: SYSTEMS & ENTERPRISE LANGUAGES (C, C++, JAVA) -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="C, C++ & Java Compared" data-target="0:41"
+                data-say="Now look at C, C++, and Java. C is the fast foundation, C++ adds object structure for games and engines, and Java gives banks and large portals safety and portability."
+                data-analogy="C is a manual-gear race car, C++ is a custom Formula car, and Java is an armoured bank van.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Systems &amp; Enterprise</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">C, C++ &amp; Java: <span class="accent">Use · Pros · Cons</span></h2>
+                <div class="grid-3" style="margin-top:24px; height:560px;">
+                    <div class="card" style="padding:28px;">
+                        <h3>⚡ C</h3>
+                        <p style="font-size:24px;"><strong>Use:</strong> Operating systems &amp; hardware.<br><br><span class="sage"><strong>+ Pro:</strong></span> Blazing fast.<br><span class="rose"><strong>− Con:</strong></span> Manual memory; easy to crash.</p>
+                    </div>
+                    <div class="card" style="padding:28px;">
+                        <h3>🎮 C++</h3>
+                        <p style="font-size:24px;"><strong>Use:</strong> Games, browsers &amp; trading.<br><br><span class="sage"><strong>+ Pro:</strong></span> Fast + reusable objects.<br><span class="rose"><strong>− Con:</strong></span> Complex; steep learning curve.</p>
+                    </div>
+                    <div class="card card-warm" style="padding:28px;">
+                        <h3>☕ Java</h3>
+                        <p style="font-size:24px;"><strong>Use:</strong> Banking &amp; enterprise apps.<br><br><span class="sage"><strong>+ Pro:</strong></span> Runs anywhere; strict &amp; safe.<br><span class="rose"><strong>− Con:</strong></span> Wordy code; slower to start.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 14 -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="Python Mapped to Excel" data-target="0:42"
+                data-say="Every core idea in Python already exists in Excel: variables are named cells, if-statements are IF(), loops are dragging a formula down a column, and functions are SUM()."
+                data-analogy="If you can write =IF(A1>50000, 'Yes', 'No') in Excel, you already understand Python logic.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Languages &amp; Python</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Python = <span class="accent">Excel Without Clicking</span></h2>
+                <div class="grid-2" style="margin-top:24px;">
+                    <div class="card"><h3>Variable → Named Cell</h3><p><code class="accent">amount = 10000</code></p></div>
+                    <div class="card"><h3>If / Else → =IF()</h3><p><code class="accent">if amount > 50000:</code></p></div>
+                    <div class="card"><h3>Loop → Drag Formula Down</h3><p><code class="accent">for row in invoices:</code></p></div>
+                    <div class="card"><h3>Function → =SUM()</h3><p><code class="accent">def calc_gst(amt, rate):</code></p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 15 -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="Python Libraries for CAs" data-target="0:47"
+                data-say="You rarely write everything from scratch. Python libraries like pandas and openpyxl read 10,000-row Excel sheets in one second."
+                data-analogy="Libraries are ready-made Tally add-ons or Excel templates built by other experts.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Languages &amp; Python</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Libraries: <span class="accent">Ready-Made Ledgers</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card card-warm">
+                        <h3>📊 pandas</h3>
+                        <p>Reconciles thousands of GSTR-2B rows in seconds instead of freezing Excel.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📑 openpyxl</h3>
+                        <p>Reads, formats, and writes `.xlsx` workbooks automatically.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 16: SIMULATED PYTHON PLAYGROUND -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Run" data-title="Simulated Python Playground" data-target="0:50"
+                data-say="Here is a safe simulated Python playground. Pick a preset snippet and click Run Simulation to see how Python prints output."
+                data-analogy="Like testing a formula in a scratch sheet before touching the client workbook.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Languages &amp; Python (Simulation Only)</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Python Playground <span class="sky" style="font-size:28px;">(Browser Simulation — Browsers run JS, not Python)</span></h2>
+                <div style="display:flex; gap:14px; margin-bottom:20px;">
+                    <button class="btn" data-py-preset="basic">1. Variables &amp; GST</button>
+                    <button class="btn" data-py-preset="ifcheck">2. If / Else Check</button>
+                    <button class="btn" data-py-preset="loop">3. Loop Invoices</button>
+                    <button class="btn btn-primary" id="pySimRun" style="margin-left:auto;">▶ Run Simulation</button>
+                </div>
+                <div class="grid-2" style="height:460px;">
+                    <div class="code-block" id="pySimCode">amount = 10000
+rate = 18  # user-chosen rate
+tax = amount * (rate / 100)
+print("GST:", tax)
+print("Total:", amount + tax)</div>
+                    <div class="card" style="justify-content:flex-start;">
+                        <div style="font-family:var(--font-mono); font-size:20px; color:var(--accent-sage); margin-bottom:14px;">SIMULATED OUTPUT</div>
+                        <pre id="pySimOut" style="font-family:var(--font-mono); font-size:26px; color:var(--text-primary); white-space:pre-wrap;">(Click "Run Simulation" to see output)</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: WORKING "TRY IT" GST CALCULATOR -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Run" data-title="Try It: Invoice GST Calculator" data-target="0:54"
+                data-say="Now try our running story live in the browser! Type any invoice amount and any tax rate — notice we never hardcode a tax rate."
+                data-analogy="Our Python logic wrapped in a clean counter anyone in the office can use.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Live Interactive App</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Try It: <span class="accent">Invoice GST Calculator</span></h2>
+                <div class="grid-2" style="margin-top:28px; height:500px;">
+                    <div class="card">
+                        <label style="font-size:24px; color:var(--text-secondary);">Invoice Amount (₹)
+                            <input type="number" id="gstAmt" class="calc-input" value="10000" min="0">
+                        </label>
+                        <label style="font-size:24px; color:var(--text-secondary); margin-top:24px; display:block;">Tax Rate (%) — you choose
+                            <input type="number" id="gstRate" class="calc-input" value="18" min="0" step="0.1">
+                        </label>
+                        <button class="btn btn-primary" id="gstCalcBtn" style="margin-top:24px;">Calculate GST</button>
+                    </div>
+                    <div class="card card-warm" style="justify-content:center; gap:28px;">
+                        <div><div style="font-size:24px; color:var(--text-secondary);">Tax Amount</div><div id="gstOutTax" style="font-family:var(--font-display); font-size:54px; font-weight:700; color:var(--accent-amber);">₹ 1800.00</div></div>
+                        <div><div style="font-size:24px; color:var(--text-secondary);">Invoice Total</div><div id="gstOutTotal" style="font-family:var(--font-display); font-size:64px; font-weight:700; color:var(--accent-sage);">₹ 11800.00</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: 3D FLIP CARDS -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="3D Flashcards: Code Jargon" data-target="0:57"
+                data-say="Click any card to flip it and see the plain-English CA meaning."
+                data-analogy="Quick pocket flashcards for tech meetings.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Interactive Flashcards</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Click to Flip: <span class="accent">3D Jargon Cards</span></h2>
+                <div class="grid-3" style="margin-top:36px;">
+                    <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h3>Variable</h3><p>Click to flip</p></div><div class="flip-back"><h3>Named Excel Cell</h3><p>Stores a value like <code>amount = 10000</code>.</p></div></div></div>
+                    <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h3>Function</h3><p>Click to flip</p></div><div class="flip-back"><h3>Saved Formula</h3><p>Like <code>=SUM()</code> — write once, reuse anywhere.</p></div></div></div>
+                    <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h3>Library</h3><p>Click to flip</p></div><div class="flip-back"><h3>Add-on Toolkit</h3><p>Ready-made code like <code>pandas</code> for Excel.</p></div></div></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 19: QUIZ 2 -->
+            <section class="slide" data-section="3. Languages & Python" data-stage="Write" data-title="Section 3 Quick Check" data-target="0:58"
+                data-say="Two quick questions on languages and Python before we move to Front End and Back End."
+                data-analogy="Checkpoint before moving to the next audit area.">
+                <div class="slide-topbar"><div class="section-badge">Section 3 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">Languages &amp; Python</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. Which language is used to query databases?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="CSS is for styling web pages.">CSS</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Spot on! SQL asks questions to databases.">SQL</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="HTML is for page structure.">HTML</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. A Python loop is most like what in Excel?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! Repeating the same step across every row.">Dragging a formula down 500 rows</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="Changing font colour is more like CSS.">Changing cell background colour</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 4: FRONT END, BACK END, DATABASE, API (30 min | Slides 20-26) ================= -->
+
+            <!-- SLIDE 20 -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="The Three-Part Shop" data-target="1:00"
+                data-say="Every web app has three main rooms: the Front End (customer's table), the Back End (kitchen), and the Database (filing room)."
+                data-analogy="A restaurant: customers sit at the table, chefs cook in the kitchen, and ingredients/records live in the pantry.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Architecture</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">The Three Rooms of <span class="accent">Every App</span></h2>
+                <div class="grid-2" style="margin-top:24px; height:640px;">
+                    <div class="photo-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+                        <svg viewBox="0 0 560 440" style="width:100%; height:100%;">
+                            <path class="svg-flow-dash" d="M120 130 L280 220 L440 130" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+                            <path class="svg-flow-dash" d="M280 220 L280 340" stroke="#a78bfa" stroke-width="4" stroke-dasharray="10 10" fill="none"/>
+                            <g class="svg-float"><rect x="30" y="60" width="170" height="100" rx="16" fill="#151921" stroke="#38bdf8" stroke-width="3"/><text x="115" y="116" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="20" font-weight="bold">🪑 Table</text></g>
+                            <g class="svg-float"><rect x="200" y="175" width="160" height="90" rx="16" fill="#2a241e" stroke="#f59e0b" stroke-width="3"/><text x="280" y="226" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-size="20" font-weight="bold">🧑‍🍳 Waiter (API)</text></g>
+                            <g class="svg-float"><rect x="360" y="60" width="170" height="100" rx="16" fill="#1f1914" stroke="#34d399" stroke-width="3"/><text x="445" y="116" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="20" font-weight="bold">🍳 Kitchen</text></g>
+                            <g class="svg-float"><rect x="195" y="320" width="170" height="90" rx="16" fill="#1b1724" stroke="#a78bfa" stroke-width="3"/><text x="280" y="372" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="20" font-weight="bold">🗄️ Pantry (DB)</text></g>
+                        </svg>
+                        <div class="photo-label">Customer at Table → Waiter (API) → Kitchen → Pantry (Database)</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:18px;">
+                        <div class="card" style="flex:1;"><h3>🪑 Front End (Browser)</h3><p>What the user sees and clicks. HTML, CSS, JavaScript.</p></div>
+                        <div class="card card-warm" style="flex:1;"><h3>🍳 Back End (Server)</h3><p>Business rules, tax math, permissions. Python or Java.</p></div>
+                        <div class="card" style="flex:1;"><h3>🗄️ Database (Filing Room)</h3><p>Stores invoices and client records safely using SQL.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 21 -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="Meet the Waiter: The API" data-target="1:06"
+                data-say="Customers never walk into the kitchen! They give their order to a waiter. In software, that waiter is called an API."
+                data-analogy="An API is the waiter carrying a structured order slip between the table and the kitchen.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Architecture</div><div class="journey-bar"></div></div>
+                <div class="slide-inner">
+                    <h2 class="slide-title">Meet the Waiter: <span class="accent">The API</span></h2>
+                    <div class="grid-2" style="margin-top:24px;">
+                        <div class="card card-warm">
+                            <h3>🧑‍🍳 Request → Response</h3>
+                            <p>Browser sends: <code>{ amount: 10000, rate: 18 }</code><br>API returns: <code>{ tax: 1800, total: 11800 }</code></p>
+                        </div>
+                        <div class="card">
+                            <h3>Why We Need It</h3>
+                            <p>Keeps the kitchen organized and stops outsiders from touching the database directly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 22: SIGNATURE ANIMATION 2 — RESTAURANT -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-anim="restaurant" data-title="Signature Animation 2: The Restaurant" data-target="1:11"
+                data-say="Watch one click travel from the customer's table, through the API waiter, into the kitchen and pantry, and back with the answer."
+                data-analogy="Ordering a dish at a restaurant: you never enter the kitchen or pantry yourself.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Architecture</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">One Click: <span class="accent">The Restaurant Round Trip</span></h2>
+                <div class="anim-stage">
+                    <div id="rest-menu" style="position:absolute; left:48px; top:120px; width:300px; height:270px; background:#151921; border:2px solid var(--border-subtle); border-radius:20px; padding:24px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-sky);">🪑 TABLE / MENU</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:8px;">Front End (Browser)</div>
+                        <div id="rest-result" style="margin-top:26px; padding:14px; background:var(--accent-sage-soft); border:2px solid var(--accent-sage); border-radius:12px; font-family:var(--font-mono); font-size:22px; color:var(--accent-sage);">Total: ₹ 1,180</div>
+                    </div>
+
+                    <div id="rest-waiter" style="position:absolute; left:390px; top:190px; width:230px; padding:18px; background:#2a241e; border:3px solid var(--accent-amber); border-radius:18px; z-index:10; text-align:center;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-amber);">🧑‍🍳 API WAITER</div>
+                        <div id="rest-waiter-tag" style="font-family:var(--font-mono); font-size:18px; color:var(--text-primary); margin-top:6px;">POST /calc</div>
+                    </div>
+
+                    <div id="rest-kitchen" style="position:absolute; left:680px; top:120px; width:320px; height:270px; background:#1f1914; border:2px solid var(--border-subtle); border-radius:20px; padding:24px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-amber);">🍳 KITCHEN</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:8px;">Back End (Python Server)</div>
+                        <div style="font-family:var(--font-mono); font-size:20px; margin-top:22px; color:var(--text-muted);">Computes GST rules</div>
+                    </div>
+
+                    <div id="rest-pantry" style="position:absolute; right:48px; top:120px; width:320px; height:270px; background:#1b1724; border:2px solid var(--border-subtle); border-radius:20px; padding:24px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-violet);">🗄️ PANTRY</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:8px;">Database (Filing Room)</div>
+                        <div style="font-family:var(--font-mono); font-size:20px; margin-top:22px; color:var(--text-muted);">Saves invoice #104</div>
+                    </div>
+
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 23 -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="Why Split Front & Back?" data-target="1:18"
+                data-say="Why not put everything in the browser? Because anything in the browser can be seen or edited by the user — you never put secret keys or audit locks there."
+                data-analogy="The client sees the invoice PDF, never your firm's internal audit working-paper formulas.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Architecture</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Why Separate <span class="accent">Front &amp; Back?</span></h2>
+                <div class="grid-3" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>🔒 Security</h3><p>Passwords &amp; client rules stay safely in the kitchen.</p></div>
+                    <div class="card"><h3>📱 Reuse</h3><p>One Back End + API can serve web, mobile, and Tally.</p></div>
+                    <div class="card"><h3>⚖️ Trust</h3><p>Users cannot tamper with server-side tax calculations.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 24: DRAG AND DROP ACTIVITY -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="Sort the Roles (Activity)" data-target="1:22"
+                data-say="Let's sort these items into Front End, Back End, or Database. Drag each chip—or click a chip then click its box."
+                data-analogy="Like sorting vouchers into Sales, Expenses, and Fixed Assets.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Interactive Activity</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Sort Into the Right Room <span class="sky" style="font-size:28px;">(Drag or Click-to-Place)</span></h2>
+                <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+                    <div class="dnd-chip" draggable="true" data-role="frontend">Calculate Button</div>
+                    <div class="dnd-chip" draggable="true" data-role="backend">Python GST Formula</div>
+                    <div class="dnd-chip" draggable="true" data-role="database">Saved Invoice Table</div>
+                    <div class="dnd-chip" draggable="true" data-role="frontend">Page Colour &amp; Font</div>
+                    <div class="dnd-chip" draggable="true" data-role="backend">Check User Login</div>
+                    <div class="dnd-chip" draggable="true" data-role="database">SQLite / Postgres</div>
+                </div>
+                <div class="grid-3">
+                    <div class="dnd-zone" data-role="frontend"><h3 class="sky">🪑 Front End</h3><div class="dnd-list"></div></div>
+                    <div class="dnd-zone" data-role="backend"><h3 class="accent">🍳 Back End</h3><div class="dnd-list"></div></div>
+                    <div class="dnd-zone" data-role="database"><h3 class="sage">🗄️ Database</h3><div class="dnd-list"></div></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 25 -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="Calculator Full Round Trip" data-target="1:26"
+                data-say="Here is how our Invoice GST Calculator works end-to-end when backed by a server and database."
+                data-analogy="Submit bill at counter → clerk computes &amp; stamps → ledger saved → receipt handed back.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Running Story</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Our Calculator's <span class="accent">Full Round Trip</span></h2>
+                <div class="grid-4" style="margin-top:40px; height:420px;">
+                    <div class="card"><h3>1. Type</h3><p>User enters ₹10,000 &amp; 18% in HTML form.</p></div>
+                    <div class="card"><h3>2. Send</h3><p>Browser calls API: <code>POST /api/gst</code>.</p></div>
+                    <div class="card card-warm"><h3>3. Compute</h3><p>Python calculates tax &amp; saves record.</p></div>
+                    <div class="card"><h3>4. Show</h3><p>Browser displays ₹11,800 total.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 26: QUIZ 3 -->
+            <section class="slide" data-section="4. Front, Back, DB, API" data-stage="Run" data-title="Section 4 Quick Check" data-target="1:28"
+                data-say="Quick check before our 10-minute tea break!"
+                data-analogy="Mid-session check-in.">
+                <div class="slide-topbar"><div class="section-badge">Section 4 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">Front, Back &amp; API</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. In our restaurant analogy, what is the API?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="The kitchen is the Back End.">The kitchen</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! The waiter carries requests and responses.">The waiter</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="The pantry is the Database.">The pantry</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. Where should secret keys and sensitive tax rules live?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="Anyone can view browser code!">In Front End JavaScript</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! Keep secrets on the Back End server.">On the Back End server</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 5: BREAK (10 min | Slide 27) ================= -->
+
+            <!-- SLIDE 27 -->
+            <section class="slide" data-section="5. Break" data-stage="Run" data-title="10-Minute Break" data-target="1:30"
+                data-say="Let's take a 10-minute tea and stretch break. I'll start the countdown timer on screen."
+                data-analogy="Half-time recess.">
+                <div class="slide-topbar"><div class="section-badge">Section 5 · Tea &amp; Stretch Break</div><div class="journey-bar"></div></div>
+                <div class="slide-inner" style="align-items:center; text-align:center;">
+                    <h2 class="slide-title">Tea &amp; Stretch <span class="accent">Break</span></h2>
+                    <div id="breakTimerDisplay" style="font-family:var(--font-mono); font-size:150px; font-weight:700; color:var(--accent-amber); margin:20px 0;">10:00</div>
+                    <div style="display:flex; gap:18px;">
+                        <button class="btn btn-primary" id="breakStart">▶ Start Timer</button>
+                        <button class="btn" id="breakPause">⏸ Pause</button>
+                        <button class="btn" id="breakReset">↺ Reset 10:00</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 6: SERVERS & THE INTERNET (20 min | Slides 28-33) ================= -->
+
+            <!-- SLIDE 28 -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-title="What Is a Server?" data-target="1:40"
+                data-say="A server is not magic—it is just a computer without a monitor, running 24/7 in a data centre so clients can reach your app anytime."
+                data-analogy="Like an office Tally server kept on all day so every staff laptop can connect.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Servers &amp; The Internet</div><div class="journey-bar"></div></div>
+                <div class="slide-inner">
+                    <h2 class="slide-title">What Is a <span class="accent">Server?</span></h2>
+                    <div class="grid-2" style="margin-top:24px; height:560px;">
+                        <div class="photo-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+                            <svg viewBox="0 0 560 400" style="width:100%; height:100%;">
+                                <rect x="140" y="35" width="280" height="310" rx="20" fill="#171411" stroke="#34d399" stroke-width="4"/>
+                                <rect x="168" y="65" width="224" height="52" rx="10" fill="#25201b" stroke="#4a4036" stroke-width="2"/>
+                                <circle class="svg-led-blink" cx="195" cy="91" r="8" fill="#34d399"/>
+                                <circle class="svg-led-blink" cx="222" cy="91" r="8" fill="#f59e0b"/>
+                                <rect x="168" y="135" width="224" height="52" rx="10" fill="#25201b" stroke="#4a4036" stroke-width="2"/>
+                                <circle class="svg-led-blink" cx="195" cy="161" r="8" fill="#38bdf8"/>
+                                <circle class="svg-led-blink" cx="222" cy="161" r="8" fill="#34d399"/>
+                                <rect x="168" y="205" width="224" height="52" rx="10" fill="#25201b" stroke="#4a4036" stroke-width="2"/>
+                                <circle class="svg-led-blink" cx="195" cy="231" r="8" fill="#f59e0b"/>
+                                <circle class="svg-led-blink" cx="222" cy="231" r="8" fill="#34d399"/>
+                                <text x="280" y="305" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="20" font-weight="bold">24/7 CLOUD SERVER</text>
+                            </svg>
+                            <div class="photo-label">24/7 computers in a climate-controlled rack</div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:24px;">
+                            <div class="card card-warm" style="flex:1;"><h3>🖥️ Just a Computer</h3><p>Runs 24/7 with fast internet and no monitor attached.</p></div>
+                            <div class="card" style="flex:1;"><h3>📡 Always Listening</h3><p>Waits for browser requests and sends back pages or data.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 29 -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-title="IP Address & Domain Name" data-target="1:44"
+                data-say="Every server has a numeric IP address like 76.76.21.21. Because humans forget numbers, we buy a domain name like gst-calc.firm.in."
+                data-analogy="IP address = phone number. Domain name = saved contact name in your phone.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Servers &amp; The Internet</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">IP Address vs <span class="accent">Domain Name</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>📞 IP Address</h3><p><code class="sky">76.76.21.21</code><br>The computer's real phone number on the internet.</p></div>
+                    <div class="card card-warm"><h3>📇 Domain Name</h3><p><code class="accent">gst-calc.firm.in</code><br>The human-friendly contact name we remember.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 30: SIGNATURE ANIMATION 3 — ADDRESS LOOKUP -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-anim="addressLookup" data-title="Signature Animation 3: Address Lookup" data-target="1:48"
+                data-say="Watch what happens in half a second when you type a web address: the browser checks the DNS phone book, gets the IP, visits the server, and brings back the page."
+                data-analogy="Looking up a client's number in the directory before dialing their office.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Servers &amp; The Internet</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">What Happens When You <span class="accent">Type a URL</span></h2>
+                <div class="anim-stage">
+                    <div style="position:absolute; left:48px; top:180px; width:300px; height:240px; background:#151921; border:2px solid var(--accent-sky); border-radius:20px; padding:22px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-sky);">🪑 BROWSER</div>
+                        <div style="font-family:var(--font-mono); font-size:20px; margin-top:10px;">gst-calc.firm.in</div>
+                        <div id="dns-page" style="margin-top:24px; padding:12px; background:var(--accent-sage-soft); border:2px solid var(--accent-sage); border-radius:12px; font-size:20px; color:var(--accent-sage);">✓ Page Loaded!</div>
+                    </div>
+
+                    <div id="dns-packet" style="position:absolute; left:280px; top:250px; padding:12px 20px; background:var(--accent-amber); color:#141210; border-radius:999px; font-family:var(--font-mono); font-size:20px; font-weight:700; z-index:10;">🔍 Request</div>
+
+                    <div id="dns-phonebook" style="position:absolute; left:620px; top:48px; width:330px; height:190px; background:#1f1b17; border:2px solid var(--border-subtle); border-radius:20px; padding:22px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-amber);">📖 DNS PHONE BOOK</div>
+                        <div id="dns-ip-badge" style="margin-top:18px; padding:10px 14px; background:#0d0c0a; border:1px solid var(--accent-amber); border-radius:10px; font-family:var(--font-mono); font-size:22px; color:var(--accent-amber);">IP: 76.76.21.21</div>
+                    </div>
+
+                    <div id="dns-server" style="position:absolute; right:56px; top:180px; width:340px; height:240px; background:#171c19; border:2px solid var(--border-subtle); border-radius:20px; padding:22px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-sage);">🍳 SERVER</div>
+                        <div style="font-family:var(--font-mono); font-size:20px; color:var(--text-secondary); margin-top:10px;">76.76.21.21</div>
+                        <div style="font-size:20px; color:var(--text-muted); margin-top:16px;">Sends HTML + CSS + JS</div>
+                    </div>
+
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 31 -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-title="HTTPS: The Sealed Envelope" data-target="1:53"
+                data-say="HTTP sends data like an open postcard anyone on Wi-Fi could read. HTTPS seals it in an encrypted envelope—vital for client PAN and GST data."
+                data-analogy="HTTP is a postcard; HTTPS is a tamper-proof sealed courier envelope.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Servers &amp; The Internet</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">HTTPS: <span class="accent">The Sealed Envelope</span></h2>
+                <div class="grid-2" style="margin-top:28px; height:420px;">
+                    <div class="card"><h3>✉️ HTTP (No Lock)</h3><p>Plain text on the wire. Never enter passwords or PAN here.</p></div>
+                    <div class="card card-warm"><h3>🔒 HTTPS (Padlock)</h3><p>Encrypted end-to-end between your browser and the server.</p></div>
+                </div>
+                <div class="loop-scene">
+                    <span style="font-family:var(--font-mono); font-size:22px; color:var(--accent-sky);">Your Browser</span>
+                    <div class="loop-pulse" style="padding:10px 24px; border-radius:999px; background:var(--accent-sage-soft); border:2px solid var(--accent-sage); color:var(--accent-sage); font-weight:700;">🔒 Encrypted Tunnel (TLS)</div>
+                    <span style="font-family:var(--font-mono); font-size:22px; color:var(--accent-amber);">Firm Server</span>
+                </div>
+            </section>
+
+            <!-- SLIDE 32 -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-title="Local vs Cloud" data-target="1:56"
+                data-say="Localhost means the app runs only on your laptop. Cloud means it runs on a rented server so your whole firm and clients can open it."
+                data-analogy="Local = cooking in your home kitchen. Cloud = renting a commercial kitchen with delivery.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Servers &amp; The Internet</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Localhost vs <span class="accent">Cloud</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>💻 Local (<code>localhost</code>)</h3><p>Only you can see it on your own computer.</p></div>
+                    <div class="card card-warm"><h3>☁️ Cloud (Vercel / AWS)</h3><p>Hosted online 24/7 with a public URL.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 33: QUIZ 4 -->
+            <section class="slide" data-section="6. Servers & Internet" data-stage="Visit" data-title="Section 6 Quick Check" data-target="1:58"
+                data-say="Quick two-question check on servers, DNS, and HTTPS."
+                data-analogy="Check understanding before moving to frameworks.">
+                <div class="slide-topbar"><div class="section-badge">Section 6 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">Internet &amp; Servers</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. What does DNS do?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! DNS is the internet's phone book.">Turns a domain name into an IP address</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="That's Git.">Saves code versions</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. Why does the padlock (HTTPS) matter for a CA firm?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="HTTPS is about security, not font size.">Makes text larger</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! It encrypts client data in transit.">Encrypts client data in transit</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 7: FRAMEWORKS & LIBRARIES (10 min | Slides 34-37) ================= -->
+
+            <!-- SLIDE 34 -->
+            <section class="slide" data-section="7. Frameworks" data-stage="Write" data-title="Building Blocks" data-target="2:00"
+                data-say="Why don't teams build every button and login screen from scratch? They use libraries and frameworks—ready-made building blocks."
+                data-analogy="A library is a single calculator tool; a framework is a complete pre-structured audit workbook.">
+                <div class="slide-topbar"><div class="section-badge">Section 7 · Frameworks &amp; Libraries</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Ready-Made <span class="accent">Building Blocks</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>🧰 Library</h3><p>A focused helper you call when needed (e.g. <code>pandas</code>).</p></div>
+                    <div class="card card-warm"><h3>🏗️ Framework</h3><p>A full skeleton that structures your entire app.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 35: SPRING VS SPRING BOOT -->
+            <section class="slide" data-section="7. Frameworks" data-stage="Write" data-title="Spring vs Spring Boot" data-target="2:03"
+                data-say="People often ask: what is the difference between Spring and Spring Boot? Spring is the full Java toolbox where you wire everything manually. Spring Boot sits on top of Spring with pre-configured defaults so you can launch in minutes."
+                data-analogy="Spring is designing your own audit workbook from blank sheets; Spring Boot is opening a pre-configured Tally company ready for entries.">
+                <div class="slide-topbar"><div class="section-badge">Section 7 · Java Frameworks</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Spring vs <span class="accent">Spring Boot</span></h2>
+                <div class="grid-2" style="margin-top:28px; height:520px;">
+                    <div class="card">
+                        <h3>🧰 Spring (Core Framework)</h3>
+                        <p>Powerful Java toolkit, but requires heavy manual setup &amp; XML/config wiring.<br><br><span class="sky"><strong>Best for:</strong></span> Custom legacy enterprise control.</p>
+                    </div>
+                    <div class="card card-warm">
+                        <h3>🚀 Spring Boot (Modern Standard)</h3>
+                        <p>Built on Spring with built-in server &amp; auto-configuration—zero boilerplate.<br><br><span class="sage"><strong>Best for:</strong></span> Fast, production-ready banking &amp; GST APIs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 36: PYTHON FRAMEWORKS COMPARED -->
+            <section class="slide" data-section="7. Frameworks" data-stage="Write" data-title="Flask vs FastAPI vs Django" data-target="2:05"
+                data-say="In Python, you have three popular choices: Flask is tiny and flexible, FastAPI is ultra-fast for APIs, and Django gives you an all-in-one admin panel, login, and database layer."
+                data-analogy="Flask = scratchpad, FastAPI = express billing counter, Django = full-suite ERP.">
+                <div class="slide-topbar"><div class="section-badge">Section 7 · Python Frameworks</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Python: <span class="accent">Flask vs FastAPI vs Django</span></h2>
+                <div class="grid-3" style="margin-top:24px; height:540px;">
+                    <div class="card"><h3>🧪 Flask</h3><p>Minimalist micro-framework. You pick every add-on yourself.<br><br><span class="sky"><strong>Use:</strong></span> Small tools &amp; prototypes.</p></div>
+                    <div class="card card-warm"><h3>⚡ FastAPI</h3><p>Modern, high-speed API builder with automatic API docs.<br><br><span class="sage"><strong>Use:</strong></span> Microservices &amp; AI APIs.</p></div>
+                    <div class="card"><h3>🏛️ Django</h3><p>"Batteries included"—login, admin panel, and database built in.<br><br><span class="accent"><strong>Use:</strong></span> Full web portals.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 36B: FRONT-END & NODE FRAMEWORKS -->
+            <section class="slide" data-section="7. Frameworks" data-stage="Write" data-title="React, Next.js & Express" data-target="2:07"
+                data-say="On the JavaScript side: React builds interactive screens, Next.js wraps React with routing and server power, and Express is a lightweight Node.js API waiter."
+                data-analogy="React is the showroom display; Next.js is the full showroom + back office; Express is a fast courier desk.">
+                <div class="slide-topbar"><div class="section-badge">Section 7 · JS &amp; Node Frameworks</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">JavaScript: <span class="accent">React, Next.js &amp; Express</span></h2>
+                <div class="grid-3" style="margin-top:24px; height:540px;">
+                    <div class="card"><h3>⚛️ React</h3><p>Front-end UI library for reusable buttons, tables, and dashboards.</p></div>
+                    <div class="card card-warm"><h3>▲ Next.js</h3><p>Full framework built on React—adds page routing, SEO, and server actions.</p></div>
+                    <div class="card"><h3>🟢 Express</h3><p>Minimalist Node.js back-end framework for fast REST APIs.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 37: QUIZ 5 -->
+            <section class="slide" data-section="7. Frameworks" data-stage="Write" data-title="Section 7 Quick Check" data-target="2:08"
+                data-say="Quick check on frameworks before we dive into Git and GitHub."
+                data-analogy="Choosing the right tool for the job.">
+                <div class="slide-topbar"><div class="section-badge">Section 7 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">Frameworks</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. Which Python framework is famous for fast APIs with automatic documentation?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! FastAPI is built for modern APIs.">FastAPI</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="React is a JavaScript front-end library.">React</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. Which framework is widely used for Java enterprise back ends?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="Django is Python.">Django</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! Spring Boot powers many Java back ends.">Spring Boot</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 8: GIT & GITHUB (20 min | Slides 38-44) ================= -->
+
+            <!-- SLIDE 38: LIVE DEMO CHECKLIST #2 -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Save" data-title="Live Demo Checklist: Git & GitHub" data-target="2:10"
+                data-say="Here is my live demo checklist for pushing our GST calculator to GitHub."
+                data-analogy="Pre-filing checklist before uploading signed returns.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Live Demo Checklist</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Live Demo Checklist: <span class="accent">Git &amp; GitHub</span></h2>
+                <div class="grid-2" style="margin-top:20px; height:640px;">
+                    <div style="display:flex; flex-direction:column; gap:18px; justify-content:center;">
+                        <div class="checklist-row"><div class="check-num">1</div><div>Verify <code class="accent">.gitignore</code> exists</div></div>
+                        <div class="checklist-row"><div class="check-num">2</div><div><code class="sage">git init</code> → <code class="sage">add</code> → <code class="sage">commit</code></div></div>
+                        <div class="checklist-row"><div class="check-num">3</div><div>Push to <strong>private</strong> GitHub repo</div></div>
+                        <div class="checklist-row"><div class="check-num">4</div><div>Refresh GitHub to show history</div></div>
+                    </div>
+                    <div class="demo-video-wrap">
+                        <video src="assets/videos/demo-git.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 39 -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Save" data-title="Git vs GitHub" data-target="2:12"
+                data-say="People often confuse Git and GitHub. Git tracks versions on your own laptop. GitHub is the online warehouse that stores your repositories."
+                data-analogy="Git = rubber stamp &amp; version register on your desk. GitHub = central firm warehouse online.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Git &amp; GitHub</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Git vs <span class="accent">GitHub</span></h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card card-warm"><h3>🔖 Git (On Your Laptop)</h3><p>Tracks every saved snapshot (commit) locally, even offline.</p></div>
+                    <div class="card"><h3>🏭 GitHub (Online Warehouse)</h3><p>Stores your repository in the cloud so your team can collaborate.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 40: SIGNATURE ANIMATION 4 — THE WAREHOUSE -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Store" data-anim="warehouse" data-title="Signature Animation 4: The Warehouse" data-target="2:15"
+                data-say="Watch how Git and GitHub work together. Code boxes move on a conveyor, get stamped by Git with a commit message, and go on labelled branch shelves in the GitHub warehouse."
+                data-analogy="Approved final accounts go on the main shelf; draft revisions go on a separate branch shelf.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Git &amp; GitHub</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Inside the <span class="accent">GitHub Warehouse</span></h2>
+                <div class="anim-stage">
+                    <div style="position:absolute; left:60px; top:310px; width:820px; height:22px; background:#2e2822; border-radius:11px; border:2px solid #4a4036;"></div>
+                    <div style="position:absolute; left:70px; top:345px; font-family:var(--font-mono); font-size:20px; color:var(--text-muted);">1. CONVEYOR BELT</div>
+
+                    <div id="wh-stamp" style="position:absolute; left:450px; top:120px; width:210px; padding:14px 18px; background:#2a241e; border:3px solid var(--accent-amber); border-radius:16px; text-align:center; z-index:12;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-amber);">GIT STAMP</div>
+                        <div style="font-size:18px; color:var(--text-secondary);">Commit + Note</div>
+                    </div>
+
+                    <div id="wh-box1" style="position:absolute; left:60px; top:195px; width:290px; padding:20px; background:#1c2530; border:3px solid var(--accent-sky); border-radius:18px; z-index:10;">
+                        <div style="font-family:var(--font-mono); font-size:22px; font-weight:600; color:var(--accent-sky);">invoice.py</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:4px;">GST Calculator v1</div>
+                        <div id="wh-stamp-badge" style="margin-top:10px; padding:6px 12px; background:var(--accent-amber); color:#141210; border-radius:8px; font-family:var(--font-mono); font-size:18px; font-weight:700;">#a1b2 · Add GST</div>
+                    </div>
+
+                    <div id="wh-box2" style="position:absolute; left:60px; top:195px; width:290px; padding:20px; background:#251f33; border:3px solid var(--accent-violet); border-radius:18px; z-index:10;">
+                        <div style="font-family:var(--font-mono); font-size:22px; font-weight:600; color:var(--accent-violet);">rate-update.py</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:4px;">Draft Tax Rule</div>
+                    </div>
+
+                    <div style="position:absolute; right:56px; top:48px; width:640px; height:470px; background:#171411; border:3px solid var(--border-warm); border-radius:24px; padding:24px;">
+                        <div style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--accent-amber); margin-bottom:20px;">GITHUB WAREHOUSE</div>
+                        <div id="wh-shelf-main" style="height:165px; border:2px dashed rgba(52,211,153,0.45); border-radius:16px; padding:14px 20px; margin-bottom:24px;">
+                            <div style="font-family:var(--font-mono); font-size:20px; color:var(--accent-sage); font-weight:600;">SHELF: main (Approved)</div>
+                        </div>
+                        <div id="wh-shelf-branch" style="height:165px; border:2px dashed rgba(56,189,248,0.45); border-radius:16px; padding:14px 20px;">
+                            <div style="font-family:var(--font-mono); font-size:20px; color:var(--accent-sky); font-weight:600;">SHELF: gst-fix (Draft Branch)</div>
+                        </div>
+                    </div>
+
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 41: SIGNATURE ANIMATION 5 — TIME MACHINE -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Save" data-anim="timeMachine" data-title="Signature Animation 5: Time Machine" data-target="2:20"
+                data-say="No more 'Final_v2_REAL_FINAL.xlsx'! Every commit is a clickable time-machine checkpoint. Click any commit to see the exact older version."
+                data-analogy="An audit trail where you can reopen yesterday's ledger state with one click.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Git &amp; GitHub</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Git Time Machine <span class="sky" style="font-size:28px;">(Click any commit node!)</span></h2>
+                <div class="anim-stage" style="padding:36px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding:0 40px;">
+                        <div id="tm-c1" class="tm-node"><strong>Commit #1</strong><div style="font-size:18px; color:var(--text-secondary);">10:05 AM</div></div>
+                        <div style="flex:1; height:4px; background:var(--border-subtle); margin:0 16px;"></div>
+                        <div id="tm-c2" class="tm-node"><strong>Commit #2</strong><div style="font-size:18px; color:var(--text-secondary);">11:20 AM</div></div>
+                        <div style="flex:1; height:4px; background:var(--border-subtle); margin:0 16px;"></div>
+                        <div id="tm-c3" class="tm-node"><strong>Commit #3</strong><div style="font-size:18px; color:var(--rose);">02:15 PM (Bug)</div></div>
+                    </div>
+                    <div id="tm-preview" class="card" style="margin:36px 40px 0; padding:26px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <div id="tm-p-title" style="font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--accent-amber);">Commit #1 · 10:05 AM</div>
+                            <div id="tm-p-status" style="font-family:var(--font-mono); font-size:20px; color:var(--accent-sage);">Working basic GST</div>
+                        </div>
+                        <pre id="tm-p-code" class="code-block" style="padding:18px;">def gst(amt, rate):
+    return amt * rate / 100</pre>
+                    </div>
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or click a commit</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 42 -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Store" data-title="Branches, Pull Requests & Merge" data-target="2:24"
+                data-say="A branch is a safe draft copy. When your draft is ready, you open a Pull Request for a partner to review, then Merge it into main."
+                data-analogy="Article prepares draft on a working copy → Partner reviews → Merged into final signed report.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Git &amp; GitHub</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Branch → <span class="accent">Pull Request</span> → Merge</h2>
+                <div class="grid-3" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>🌿 Branch</h3><p>Safe draft shelf; <code>main</code> stays untouched.</p></div>
+                    <div class="card card-warm"><h3>👀 Pull Request (PR)</h3><p>Ask a teammate to review your changes line by line.</p></div>
+                    <div class="card"><h3>🔀 Merge</h3><p>Combine approved changes into <code>main</code>.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 43 -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Store" data-title="Push, Pull & .gitignore" data-target="2:27"
+                data-say="Push sends your commits up to GitHub; Pull brings teammates' updates down. And .gitignore lists files that must never leave your laptop."
+                data-analogy="Push = upload to firm server. Pull = download latest folder. .gitignore = 'Do Not Scan' tray.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Git &amp; GitHub</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Push, Pull &amp; <span class="accent">.gitignore</span></h2>
+                <div class="grid-3" style="margin-top:32px; height:480px;">
+                    <div class="card"><h3>⬆️ Push</h3><p>Send local commits up to the GitHub warehouse.</p></div>
+                    <div class="card"><h3>⬇️ Pull</h3><p>Download the latest commits from GitHub.</p></div>
+                    <div class="card card-warm"><h3>🛡️ .gitignore</h3><p>Lists private files (<code>.env</code>, client data) Git must skip.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 44: QUIZ 6 -->
+            <section class="slide" data-section="8. Git & GitHub" data-stage="Store" data-title="Section 8 Quick Check" data-target="2:29"
+                data-say="Quick check on Git and GitHub before we deploy to the world with Vercel."
+                data-analogy="Verify before publishing.">
+                <div class="slide-topbar"><div class="section-badge">Section 8 · Quick Check</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Quick Check: <span class="accent">Git &amp; GitHub</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. Which command sends your local commits to GitHub?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! Push sends commits up to GitHub.">git push</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="Pull downloads changes from GitHub.">git pull</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. What is a Pull Request (PR) for?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Yes! Review changes before merging into main.">Reviewing changes before merging</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="PRs are for code review, not deleting.">Deleting the repository</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 9: VERCEL (10 min | Slides 45-48) ================= -->
+
+            <!-- SLIDE 45: LIVE DEMO CHECKLIST #3 -->
+            <section class="slide" data-section="9. Vercel" data-stage="Deploy" data-title="Live Demo Checklist: Vercel" data-target="2:30"
+                data-say="Here is my live demo checklist for connecting our GitHub repo to Vercel and getting a live URL."
+                data-analogy="Final go-live checklist before opening the client counter.">
+                <div class="slide-topbar"><div class="section-badge">Section 9 · Live Demo Checklist</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Live Demo Checklist: <span class="accent">Vercel Deployment</span></h2>
+                <div class="grid-2" style="margin-top:20px; height:640px;">
+                    <div style="display:flex; flex-direction:column; gap:18px; justify-content:center;">
+                        <div class="checklist-row"><div class="check-num">1</div><div>Vercel → <strong>Add New Project</strong></div></div>
+                        <div class="checklist-row"><div class="check-num">2</div><div>Import <code class="accent">gst-calculator</code> repo</div></div>
+                        <div class="checklist-row"><div class="check-num">3</div><div>Set Root Directory to <code class="sky">web/</code></div></div>
+                        <div class="checklist-row"><div class="check-num">4</div><div>Open live <code class="sage">.vercel.app</code> URL!</div></div>
+                    </div>
+                    <div class="demo-video-wrap">
+                        <video src="assets/videos/demo-vercel.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 46 -->
+            <section class="slide" data-section="9. Vercel" data-stage="Deploy" data-title="Hosting vs Domain" data-target="2:32"
+                data-say="Important distinction: Vercel is a hosting and deployment platform, NOT a domain registrar. It takes code from GitHub, builds it, and gives you a live URL."
+                data-analogy="Vercel is the shop-front builder &amp; landlord; your domain name (like firm.in) is the signboard you attach to it.">
+                <div class="slide-topbar"><div class="section-badge">Section 9 · Vercel</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Vercel = <span class="accent">Hosting</span>, Not a Domain</h2>
+                <div class="grid-2" style="margin-top:32px; height:480px;">
+                    <div class="card card-warm"><h3>🏪 Vercel (Shop-Front Builder)</h3><p>Pulls code from GitHub, builds it, and serves it live on HTTPS.</p></div>
+                    <div class="card"><h3>🪧 Domain (e.g. calc.firm.in)</h3><p>Purchased separately and pointed to Vercel via DNS.</p></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 47: SIGNATURE ANIMATION 6 — DEPLOY PIPELINE -->
+            <section class="slide" data-section="9. Vercel" data-stage="Deploy" data-anim="pipeline" data-title="Signature Animation 6: Deploy Pipeline" data-target="2:34"
+                data-say="Watch the deployment pipeline: you push to GitHub, Vercel picks up the box, runs build gears, lights up a live shop front, and updates the dashboard."
+                data-analogy="Automated assembly line from warehouse to open storefront.">
+                <div class="slide-topbar"><div class="section-badge">Section 9 · Vercel</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">The <span class="accent">Vercel Deploy Pipeline</span></h2>
+                <div class="anim-stage">
+                    <div style="position:absolute; left:48px; top:160px; width:240px; height:220px; background:#171411; border:2px solid var(--border-subtle); border-radius:18px; padding:20px;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-amber);">🏭 GITHUB</div>
+                        <div style="font-size:20px; color:var(--text-secondary); margin-top:8px;">main branch</div>
+                    </div>
+
+                    <div id="vp-box" style="position:absolute; left:80px; top:250px; padding:12px 18px; background:#1c2530; border:2px solid var(--accent-sky); border-radius:12px; font-family:var(--font-mono); font-size:20px; color:var(--accent-sky); z-index:10;">📦 commit #a1b2</div>
+
+                    <div style="position:absolute; left:520px; top:140px; width:340px; height:260px; background:#1f1b17; border:2px solid var(--border-warm); border-radius:20px; padding:22px; text-align:center;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-amber);">🏪 VERCEL BUILD</div>
+                        <div style="display:flex; justify-content:center; gap:24px; margin-top:34px; font-size:64px;">
+                            <div id="vp-gear1">⚙️</div>
+                            <div id="vp-gear2">⚙️</div>
+                        </div>
+                    </div>
+
+                    <div id="vp-shop" style="position:absolute; right:56px; top:60px; width:460px; height:190px; background:#14211b; border:3px solid var(--accent-sage); border-radius:20px; padding:22px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-sage);">✓ LIVE SHOP FRONT</div>
+                        <div style="font-family:var(--font-mono); font-size:22px; margin-top:14px;">https://gst-calc.vercel.app</div>
+                    </div>
+
+                    <div id="vp-dash" style="position:absolute; right:56px; top:280px; width:460px; height:190px; background:#171411; border:2px solid var(--border-subtle); border-radius:20px; padding:22px;">
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-sky);">📊 VERCEL DASHBOARD</div>
+                        <div style="font-family:var(--font-mono); font-size:19px; color:var(--text-secondary); margin-top:10px;">Build Logs: Ready in 12s · Status: 200 OK</div>
+                    </div>
+
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 48 -->
+            <section class="slide" data-section="9. Vercel" data-stage="Deploy" data-title="Main vs Preview, Logs & Domains" data-target="2:38"
+                data-say="Every push to main updates the live site automatically. Other branches get private preview URLs so partners can test before go-live."
+                data-analogy="Main branch is the client-facing reception; preview URLs are private rehearsal rooms.">
+                <div class="slide-topbar"><div class="section-badge">Section 9 · Vercel</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Branches, Logs &amp; <span class="accent">Custom Domains</span></h2>
+                <div class="grid-3" style="margin-top:32px; height:480px;">
+                    <div class="card card-warm"><h3>🚀 main → Live Site</h3><p>Pushing to <code>main</code> updates your public URL automatically.</p></div>
+                    <div class="card"><h3>🔍 Other Branches → Preview</h3><p>Every draft branch gets its own temporary preview link.</p></div>
+                    <div class="card"><h3>🌐 Dashboard &amp; Domain</h3><p>View build logs and attach <code>calc.yourfirm.in</code> via DNS.</p></div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 10: SAFETY FOR A CA FIRM (10 min | Slides 49-50) ================= -->
+
+            <!-- SLIDE 49: SIGNATURE ANIMATION 7 — SECRET LEAK -->
+            <section class="slide" data-section="10. CA Firm Safety" data-stage="Store" data-anim="secretLeak" data-title="Signature Animation 7: Secret Leak" data-target="2:40"
+                data-say="Watch what happens when an API key tries to enter GitHub. The .gitignore guard blocks it at the gate—but remember, .gitignore does not remove anything already committed!"
+                data-analogy="A security guard stopping confidential client PAN sheets from leaving the building.">
+                <div class="slide-topbar"><div class="section-badge">Section 10 · Safety for a CA Firm</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Stopping Secret Leaks with <span class="accent">.gitignore</span></h2>
+                <div class="anim-stage">
+                    <div id="sl-safe" style="position:absolute; left:60px; top:110px; width:260px; padding:18px; background:#1c2530; border:2px solid var(--accent-sky); border-radius:16px; z-index:10;">
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-sky);">📄 app.py</div>
+                        <div style="font-size:18px; color:var(--text-secondary);">Safe code</div>
+                    </div>
+
+                    <div id="sl-secret" style="position:absolute; left:60px; top:270px; width:280px; padding:18px; background:#2b161b; border:3px solid var(--accent-rose); border-radius:16px; z-index:10;">
+                        <div style="font-family:var(--font-mono); font-size:22px; color:var(--accent-rose);">🔑 .env (API_KEY)</div>
+                        <div style="font-size:18px; color:var(--text-secondary);">Secret password!</div>
+                    </div>
+
+                    <div id="sl-guard" style="position:absolute; left:620px; top:180px; width:240px; height:220px; background:#1f1b17; border:3px solid var(--accent-sky); border-radius:20px; padding:22px; text-align:center;">
+                        <div style="font-size:48px;">🛡️</div>
+                        <div style="font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--accent-amber);">.gitignore</div>
+                        <div style="font-size:18px; color:var(--text-secondary);">Gate Guard</div>
+                    </div>
+
+                    <div style="position:absolute; right:56px; top:80px; width:420px; height:320px; background:#171411; border:2px solid var(--border-warm); border-radius:20px; padding:24px;">
+                        <div style="font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--accent-amber);">🏭 GITHUB WAREHOUSE</div>
+                    </div>
+
+                    <div id="sl-warn" style="position:absolute; left:420px; bottom:95px; padding:14px 26px; background:var(--accent-rose-soft); border:2px solid var(--accent-rose); border-radius:14px; font-size:22px; font-weight:600; color:var(--accent-rose);">
+                        ⚠️ Important: .gitignore does NOT remove secrets already committed in history!
+                    </div>
+
+                    <div class="anim-hud">
+                        <div class="step-caption">Step 0/4: Press → or Space to start</div>
+                        <div class="anim-btns">
+                            <button class="btn btn-primary" data-anim-next>Next Step →</button>
+                            <button class="btn" data-anim-replay>Replay (R)</button>
+                            <button class="btn" data-anim-skip>Skip (S)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 50 -->
+            <section class="slide" data-section="10. CA Firm Safety" data-stage="Store" data-title="CA Firm Cyber & AI Hygiene" data-target="2:45"
+                data-say="Six non-negotiable rules for a CA firm: never put PAN, client files, or passwords in GitHub or unapproved AI tools; use environment variables, private repos, 2FA, backups, and always verify AI-generated code."
+                data-analogy="Treat AI like a fast junior article: helpful for drafting, never signed off without partner review.">
+                <div class="slide-topbar"><div class="section-badge">Section 10 · CA Firm Safety</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">6 Golden Rules for <span class="accent">CA Firms</span></h2>
+                <div class="grid-2" style="margin-top:20px; height:640px;">
+                    <div class="photo-panel" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
+                        <svg viewBox="0 0 560 440" style="width:100%; height:100%;">
+                            <rect x="110" y="45" width="340" height="330" rx="34" fill="#171411" stroke="#f59e0b" stroke-width="5"/>
+                            <circle cx="280" cy="210" r="105" fill="#1f1b17" stroke="#38bdf8" stroke-width="4"/>
+                            <g class="svg-spin-slow">
+                                <circle cx="280" cy="210" r="65" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="16 10"/>
+                                <line x1="280" y1="130" x2="280" y2="290" stroke="#f59e0b" stroke-width="4"/>
+                                <line x1="200" y1="210" x2="360" y2="210" stroke="#f59e0b" stroke-width="4"/>
+                            </g>
+                            <circle cx="280" cy="210" r="22" fill="#f59e0b"/>
+                        </svg>
+                        <div class="photo-label">Protect client PAN, GSTINs, and keys like a physical vault</div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+                        <div class="card" style="padding:24px;"><h3>🚫 No Client Data</h3><p style="font-size:24px;">Never put PAN or keys in GitHub or unapproved AI.</p></div>
+                        <div class="card" style="padding:24px;"><h3>🔑 Env Variables</h3><p style="font-size:24px;">Store secrets in Vercel/server settings, not code.</p></div>
+                        <div class="card" style="padding:24px;"><h3>🔒 Private + 2FA</h3><p style="font-size:24px;">Lock repos, enforce 2FA, keep backups.</p></div>
+                        <div class="card card-warm" style="padding:24px;"><h3>🤖 Verify AI Code</h3><p style="font-size:24px;">Audit every AI formula before client use.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION 11: RECAP & QUIZ (10 min | Slides 51-52) ================= -->
+
+            <!-- SLIDE 51: SEARCHABLE GLOSSARY -->
+            <section class="slide" data-section="11. Recap & Quiz" data-stage="Visit" data-title="Searchable Jargon Glossary" data-target="2:50"
+                data-say="Use this searchable glossary anytime to look up any term we covered today."
+                data-analogy="Your quick-reference index at the back of the handbook.">
+                <div class="slide-topbar"><div class="section-badge">Section 11 · Glossary</div><div class="journey-bar"></div></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2 class="slide-title" style="margin-bottom:0;">Searchable <span class="accent">Glossary</span></h2>
+                    <div style="display:flex; gap:14px; align-items:center;">
+                        <input id="glossarySearch" type="text" placeholder="Type to filter (e.g. API, DNS, Git)..." class="calc-input" style="width:430px; margin-top:0; font-size:24px; padding:12px 20px;">
+                        <a href="../handout.html" target="_blank" class="btn btn-primary" style="text-decoration:none;">📄 Handout ↗</a>
+                    </div>
+                </div>
+                <div class="glossary-grid">
+                    <div class="glossary-item"><div class="glossary-term">API (Waiter)</div><div class="glossary-def">Carries requests between browser and server.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Back End (Kitchen)</div><div class="glossary-def">Server logic, tax rules, and permissions.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Branch</div><div class="glossary-def">A safe draft shelf in Git/GitHub.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Commit</div><div class="glossary-def">A stamped snapshot of your code with a note.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Database (Filing Room)</div><div class="glossary-def">Structured long-term storage queried with SQL.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">DNS (Phone Book)</div><div class="glossary-def">Converts domain names into server IP numbers.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Front End (Table)</div><div class="glossary-def">What users see and click in the browser.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Git &amp; GitHub</div><div class="glossary-def">Git tracks versions locally; GitHub hosts repos online.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">.gitignore</div><div class="glossary-def">Lists secret files Git must skip (not past commits).</div></div>
+                    <div class="glossary-item"><div class="glossary-term">HTTPS</div><div class="glossary-def">Encrypted connection (sealed envelope) on the web.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">RAM vs Disk</div><div class="glossary-def">Active desk memory vs permanent filing cabinet.</div></div>
+                    <div class="glossary-item"><div class="glossary-term">Vercel</div><div class="glossary-def">Hosting platform that builds GitHub code to a live URL.</div></div>
+                </div>
+            </section>
+
+            <!-- SLIDE 52: FINAL RECAP & QUIZ -->
+            <section class="slide" data-section="11. Recap & Quiz" data-stage="Visit" data-title="Final Recap & Mastery Quiz" data-target="2:54"
+                data-say="Congratulations! Let's finish with our 3-question mastery quiz covering the whole journey from Code to the World."
+                data-analogy="Final audit sign-off!">
+                <div class="slide-topbar"><div class="section-badge">Section 11 · Final Quiz</div><div class="journey-bar"></div></div>
+                <h2 class="slide-title">Final Mastery <span class="accent">Quiz</span></h2>
+                <div class="quiz-box">
+                    <div class="quiz-q">
+                        <h4>1. Which platform hosts your code as a live website (and is NOT a domain registrar)?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="GitHub stores code; Vercel builds &amp; hosts the live site.">GitHub</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Correct! Vercel deploys your GitHub repo to a live URL.">Vercel</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>2. If you accidentally committed an API key yesterday, does adding it to .gitignore today erase it?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="false" data-msg="Careful! .gitignore only ignores future untracked files.">Yes, it erases history</button>
+                            <button class="quiz-opt" data-correct="true" data-msg="Spot on! You must also rotate/revoke the exposed key.">No — rotate the key immediately</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                    <div class="quiz-q">
+                        <h4>3. What is the correct order of our 6-stage journey?</h4>
+                        <div class="quiz-opts">
+                            <button class="quiz-opt" data-correct="true" data-msg="Bravo! You now know how software really works.">Write › Run › Save › Store › Deploy › Visit</button>
+                            <button class="quiz-opt" data-correct="false" data-msg="You have to write and save before deploying!">Deploy › Write › Visit › Save</button>
+                        </div>
+                        <div class="quiz-feedback"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 54: ENDING SLIDE -->
+            <section class="slide" data-section="11. Closing" data-stage="Visit" data-title="Thank You & Q&A" data-target="3:00"
+                data-say="Thank you all for your curiosity and participation today! Software is no longer a black box—you now know the full journey from code to the world. Let's open the floor for questions."
+                data-analogy="Every audit ends with a clean sign-off and open discussion—let's take your questions!">
+                <div class="slide-topbar"><div class="section-badge">Closing · Thank You</div><div class="journey-bar"></div></div>
+                <div class="slide-inner" style="max-width:960px;">
+                    <h1 class="hero-title">Thank <span class="accent">You!</span></h1>
+                    <p class="lead">You now know how software travels from your desk to the world. Questions &amp; discussion are open!</p>
+                    <div style="display:flex; gap:18px; margin-top:32px; flex-wrap:wrap;">
+                        <a href="../demo/web/index.html" target="_blank" class="btn btn-primary" style="text-decoration:none;">🧮 Open Live GST Calculator ↗</a>
+                        <a href="../handout.html" target="_blank" class="btn" style="text-decoration:none;">📄 Open 2-Page Handout ↗</a>
+                    </div>
+                </div>
+                <div class="hero-photo-wrap" style="background:linear-gradient(145deg,#1d1915,#12100e); display:flex; align-items:center; justify-content:center; padding:32px;">
+                    <svg viewBox="0 0 560 440" style="width:100%; height:100%;">
+                        <path class="svg-flow-dash" d="M80 220 L480 220" stroke="#34d399" stroke-width="4" stroke-dasharray="12 12" fill="none"/>
+                        <g class="svg-float">
+                            <rect x="60" y="130" width="170" height="170" rx="22" fill="#1c2530" stroke="#38bdf8" stroke-width="4"/>
+                            <text x="145" y="210" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="24" font-weight="bold">Code</text>
+                            <text x="145" y="242" text-anchor="middle" fill="#c8bfb2" font-family="sans-serif" font-size="18">Write &amp; Save</text>
+                        </g>
+                        <g class="svg-float">
+                            <rect x="330" y="130" width="170" height="170" rx="22" fill="#14211b" stroke="#34d399" stroke-width="4"/>
+                            <text x="415" y="210" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="24" font-weight="bold">World</text>
+                            <text x="415" y="242" text-anchor="middle" fill="#c8bfb2" font-family="sans-serif" font-size="18">Deploy &amp; Visit</text>
+                        </g>
+                    </svg>
+                    <div class="hero-photo-caption">Write › Run › Save › Store › Deploy › Visit</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Floating Controls outside the 1920x1080 stage -->
+    <div class="deck-controls">
+        <button id="ctrlPrev" title="Previous (←)">←</button>
+        <span id="ctrlCounter">1 / 52</span>
+        <button id="ctrlNext" title="Next (→ / Space)">→</button>
+        <button id="ctrlReplay" title="Replay animation (R)">↺ R</button>
+        <button id="ctrlOverview" title="Slide Overview (O)">⊞ O</button>
+        <button id="ctrlNotes" title="Presenter Notes (N)">🗒 N</button>
+        <button id="ctrlSound" title="Toggle subtle chimes (M)">🔇 M</button>
+    </div>
+
+    <!-- Slide Overview Modal -->
+    <div class="overview-modal" id="overviewModal">
+        <div class="overview-header">
+            <h2 style="font-family:var(--font-display); font-size:32px;">Slide Overview (Click to jump)</h2>
+            <div style="display:flex; gap:12px;">
+                <a href="../demo/web/index.html" target="_blank" class="btn" style="text-decoration:none;">🧮 Live Web App ↗</a>
+                <a href="../handout.html" target="_blank" class="btn" style="text-decoration:none;">📄 2-Page Handout ↗</a>
+                <button class="btn" id="overviewClose">Close (Esc)</button>
+            </div>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/animations.js"></script>
+    <script src="assets/widgets.js"></script>
+    <script src="assets/deck-engine.js"></script>
+</body>
+</html>

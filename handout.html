@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Code to the World — Attendee Handout</title>
+    <link rel="stylesheet" href="deck/assets/deck.css">
+    <style>
+        html, body { overflow: auto !important; height: auto !important; background: #141210; color: #fbf7f0; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 28px 80px; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid rgba(251,247,240,0.12); margin-bottom: 32px; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; background: #2a241e; border: 1px solid rgba(245,158,11,0.35); color: #fbf7f0; text-decoration: none; font-size: 16px; font-weight: 600; cursor: pointer; }
+        .nav-btn:hover { background: #f59e0b; color: #141210; }
+        h1 { font-family: var(--font-display); font-size: 42px; margin-bottom: 8px; }
+        h2 { font-family: var(--font-display); font-size: 26px; color: #f59e0b; margin: 32px 0 14px; }
+        table { width: 100%; border-collapse: collapse; background: #1f1b17; border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+        th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(251,247,240,0.1); font-size: 17px; }
+        th { background: #2a241e; color: #f59e0b; font-family: var(--font-display); }
+        .box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+        .h-card { background: #1f1b17; border: 1px solid rgba(251,247,240,0.12); border-radius: 16px; padding: 20px; font-size: 17px; line-height: 1.5; }
+        .h-card h3 { font-family: var(--font-display); font-size: 20px; color: #38bdf8; margin-bottom: 8px; }
+        @media print {
+            body { background: #fff; color: #111; }
+            .nav-bar { display: none; }
+            table, .h-card { background: #fff; color: #111; border: 1px solid #ccc; }
+            th { background: #f3f3f3; color: #111; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="nav-bar">
+            <div>
+                <h1>From Code to the <span style="color:#f59e0b;">World</span></h1>
+                <p style="color:#c8bfb2; font-size:18px;">2-Page Attendee Summary &amp; Glossary for CA Professionals</p>
+            </div>
+            <div class="nav-links">
+                <a class="nav-btn" href="deck/index.html">← Back to Slide Deck</a>
+                <a class="nav-btn" href="demo/web/index.html">🧮 Open Live GST Calculator</a>
+                <button class="nav-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+            </div>
+        </div>
+
+        <h2>1. The 8 Characters &amp; Our 6-Stage Journey</h2>
+        <p style="color:#c8bfb2; margin-bottom:16px;">Journey: <strong>Write › Run › Save › Store › Deploy › Visit</strong></p>
+        <table>
+            <thead><tr><th>Character</th><th>Tech Term</th><th>CA / Office Analogy</th></tr></thead>
+            <tbody>
+                <tr><td>📄 Code File</td><td>Source Code (.py, .html)</td><td>Plain-text audit checklist of exact steps.</td></tr>
+                <tr><td>🪑 Browser</td><td>Front End</td><td>Customer's table &amp; menu — what users see and click.</td></tr>
+                <tr><td>🧑‍🍳 API</td><td>Application Programming Interface</td><td>The waiter carrying orders (Request) and results (Response).</td></tr>
+                <tr><td>🍳 Server</td><td>Back End</td><td>The kitchen running 24/7 where tax math and rules live.</td></tr>
+                <tr><td>🗄️ Database</td><td>SQL / Postgres / SQLite</td><td>Locked filing room storing invoices and ledgers.</td></tr>
+                <tr><td>🔖 Git</td><td>Version Control</td><td>Rubber stamp &amp; register on your laptop tracking commits.</td></tr>
+                <tr><td>🏭 GitHub</td><td>Remote Repository</td><td>Online warehouse storing your code and branch shelves.</td></tr>
+                <tr><td>🏪 Vercel</td><td>Hosting &amp; Deployment</td><td>Shop-front builder turning GitHub code into a live HTTPS URL.</td></tr>
+            </tbody>
+        </table>
+
+        <h2>2. Core Concepts Mapped to Excel</h2>
+        <div class="box-grid">
+            <div class="h-card"><h3>RAM vs Disk</h3>Disk (SSD) is your permanent filing room. RAM is your active desk — fast, temporary, clears on restart.</div>
+            <div class="h-card"><h3>Python = Excel</h3><strong>Variable</strong> = named cell. <strong>If/Else</strong> = <code>=IF()</code>. <strong>Loop</strong> = dragging a formula down rows. <strong>Function</strong> = <code>=SUM()</code>.</div>
+            <div class="h-card"><h3>DNS &amp; HTTPS</h3><strong>DNS</strong> is the internet's phone book (domain → IP). <strong>HTTPS</strong> is a sealed, encrypted courier envelope.</div>
+        </div>
+
+        <h2>3. Safety Rules for a CA Firm</h2>
+        <div class="box-grid">
+            <div class="h-card"><h3>🚫 Protect Client Data</h3>Never upload PAN, GSTINs, or passwords to GitHub or unapproved AI tools.</div>
+            <div class="h-card"><h3>🛡️ .gitignore &amp; Env Vars</h3>Use <code>.gitignore</code> to block <code>.env</code> secrets (note: it does not erase past commits). Store keys in Vercel/server environment variables.</div>
+            <div class="h-card"><h3>🤖 Verify AI Output</h3>Treat AI like a fast junior article: helpful for drafting, never signed off without testing every formula.</div>
+        </div>
+    </div>
+</body>
+</html>
