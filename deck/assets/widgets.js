@@ -18,8 +18,6 @@ window.addEventListener('DOMContentLoaded', () => {
         if (outTotal) outTotal.textContent = `₹ ${total.toFixed(2)}`;
     }
     if (calcBtn) calcBtn.addEventListener('click', runGstCalc);
-    if (amtInput) amtInput.addEventListener('input', runGstCalc);
-    if (rateInput) rateInput.addEventListener('input', runGstCalc);
     runGstCalc();
 
     // 2. Simulated Python Playground (Slide 16)
